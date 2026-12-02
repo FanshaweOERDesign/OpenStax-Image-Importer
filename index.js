@@ -4,6 +4,7 @@ import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import puppeteer from 'puppeteer';
+import { createHealthHandler } from './health.js';
 
 
 // Needed for __dirname in ES modules
@@ -12,6 +13,8 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3005;
+
+app.get('/health', createHealthHandler(path.join(__dirname, 'public')));
 
 // Serve static files from 'public' folder
 app.use(express.static(path.join(__dirname, 'public')));
@@ -70,6 +73,6 @@ app.get('/openstax-title', async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '::', () => {
   console.log(`Server running at http://localhost:${PORT}`);
 });
